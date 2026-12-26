@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Pratt Bridge | Emiliya</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="author">Emiliya · Civil Engineering</p>
+      <h1>Interactive Pratt Bridge</h1>
+      <p>Move a point load across the span to explore how the two
+        supports share the load.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="model-title">
+      <h2 id="model-title">Bridge model</h2>
+      <p>104.5 m span · 22 panels · 10 m truss depth</p>
+
+      <svg id="bridge" viewBox="0 0 960 265"
+           role="img" aria-labelledby="drawing-title">
+        <title id="drawing-title">
+          Side view of a Pratt truss with a moving point load
+          and two support reactions
+        </title>
+
+        <g id="members"></g>
+        <g id="supports"></g>
+        <g id="arrows"></g>
+      </svg>
+
+      <div class="legend">
+        <span><i class="load-dot"></i>Applied load</span>
+        <span><i class="reaction-dot"></i>Support reactions</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title">Load controls</h2>
+
+      <div class="control">
+        <label for="position">Position from left support</label>
+        <output id="position-value" for="position">52.25 m</output>
+        <input id="position" type="range"
+               min="0" max="104.5" step="0.05" value="52.25">
+      </div>
+
+      <div class="control">
+        <label for="load">Point load</label>
+        <output id="load-value" for="load">10 kN</output>
+        <input id="load" type="range"
+               min="0" max="50" step="1" value="10">
+      </div>
+
+      <button id="reset" type="button">Reset to midspan</button>
+    </section>
+
+    <section class="results" aria-label="Calculated support reactions">
+      <div class="panel result">
+        <h2>Left support · A</h2>
+        <strong id="left-result">5.00 kN</strong>
+      </div>
+
+      <div class="panel result">
+        <h2>Right support · B</h2>
+        <strong id="right-result">5.00 kN</strong>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Model assumptions</strong>
+      <p>Simply supported span with one vertical point load.
+        Results show the reactions due to this load only.
+        Self-weight and member forces are outside the model.</p>
+    </footer>
+  </main>
+</body>
+</html>
+
